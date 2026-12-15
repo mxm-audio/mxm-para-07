@@ -355,21 +355,23 @@ fn caption_leaf(text: String) -> Node<Leaf> {
 /// its own — its floor is every route revealed at its widest reading — so it states its size
 /// (`stack_size`) and takes the card's width.
 fn routes_leaf(ui: &Ui, params: &MxmPara07Params, target: usize) -> Node<Leaf> {
+    pad(SPACE_3, more_routes(ui, params, target))
+}
+
+/// A target's routes under another's: the body's own rhythm, so a run of them reads as one list.
+fn more_routes(ui: &Ui, params: &MxmPara07Params, target: usize) -> Node<Leaf> {
     let size = mxm_modulation_params::ui::stack_size(
         ui,
         TARGET_PANEL_NAMES[target],
         &params.routes.each()[target].routes(target),
     );
-    pad(
-        SPACE_3,
-        leaf(
-            Leaf::Routes(target),
-            Kind::Custom {
-                min_width: size.x,
-                height: Height::Fixed(size.y),
-                fills: true,
-            },
-        ),
+    leaf(
+        Leaf::Routes(target),
+        Kind::Custom {
+            min_width: size.x,
+            height: Height::Fixed(size.y),
+            fills: true,
+        },
     )
 }
 
@@ -412,7 +414,7 @@ pub(crate) fn card(
             pad(SPACE_3, knobs(ui, params, &["tune", "vco1width"])),
             sounding(readings.vco_hz[0]),
             routes_leaf(ui, params, target::VCO_1_PITCH),
-            routes_leaf(ui, params, target::VCO_1_PULSE_WIDTH),
+            more_routes(ui, params, target::VCO_1_PULSE_WIDTH),
         ]),
         Section::Oscillator2 => stack(vec![
             switch(params, "vco2range"),
@@ -421,7 +423,7 @@ pub(crate) fn card(
             toggle_leaf(params, "sync"),
             sounding(readings.vco_hz[1]),
             routes_leaf(ui, params, target::VCO_2_PITCH),
-            routes_leaf(ui, params, target::VCO_2_PULSE_WIDTH),
+            more_routes(ui, params, target::VCO_2_PULSE_WIDTH),
         ]),
         // The bank's Level is a target (the owner, 2026-09-27): its routes under the knob they move.
         Section::Registers => stack(vec![
@@ -502,7 +504,7 @@ pub(crate) fn card(
             routes_leaf(ui, params, target::VCA_LEVEL),
             // The collection's standard Amplitude, a factor after the VCA this card levels
             // (`plans/plan-modulation-standard.md`).
-            routes_leaf(ui, params, target::AMPLITUDE),
+            more_routes(ui, params, target::AMPLITUDE),
         ]),
         Section::Keyboard => stack(vec![
             shared(params, &["keymode", "gatesource"], tree::GAP),

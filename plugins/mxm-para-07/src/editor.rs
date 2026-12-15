@@ -20,7 +20,7 @@ use std::sync::Arc;
 
 use egui::Ui;
 use mxm_ui::paging::{Category, Key};
-use mxm_ui::space::SPACE_5;
+use mxm_ui::space::GUTTER;
 use mxm_ui::theme::Tokens;
 use nice_plug::context::gui::GuiContext;
 use nice_plug::prelude::*;
@@ -31,7 +31,7 @@ use crate::telemetry::Telemetry;
 /// The opening frame: **the quarter-4K budget, hugged** (owner, 2026-09-09) — the panel laid out at
 /// the budget, less the slack around what it drew. Measured by
 /// `tests::the_opening_size_is_the_budget_hugged`, not chosen.
-const REFERENCE: (u32, u32) = (1721, 1064);
+const REFERENCE: (u32, u32) = (1763, 872);
 
 /// The window floor: the wider of the widest card floor with the workspace's two gutters, and the app
 /// bar at its last compact step. Neither is chosen: `the_window_minimum_holds_one_widest_card_and_its_gutters`
@@ -297,7 +297,7 @@ pub fn panel(
         .frame(
             egui::Frame::new()
                 .fill(tokens.canvas)
-                .inner_margin(egui::Margin::same(SPACE_5 as i8)),
+                .inner_margin(egui::Margin::same(GUTTER as i8)),
         )
         .show(ui, |ui| {
             if *view == mxm_ui::paging::PARAMETERS {
@@ -665,9 +665,9 @@ mod tests {
         let widest = test_floors().into_iter().fold(0.0_f32, f32::max);
         let minimum = MINIMUM.0 as f32;
         assert!(
-            minimum >= widest + 2.0 * SPACE_5,
+            minimum >= widest + 2.0 * GUTTER,
             "the widest card's floor is {widest:.1}, so the window minimum is at least {:.0}, not {minimum}",
-            (widest + 2.0 * SPACE_5).ceil()
+            (widest + 2.0 * GUTTER).ceil()
         );
         assert!(MINIMUM.0 < REFERENCE.0);
     }

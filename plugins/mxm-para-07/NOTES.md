@@ -230,7 +230,7 @@ Neither display prints a number; each says what it shows in its hover text.
 
 ### The window, its checks and knob sizes
 
-The resizable editor opens at the quarter-4K budget hugged (`REFERENCE`, 1721 × 1064, held by
+The resizable editor opens at the quarter-4K budget hugged (`REFERENCE`, held by
 `the_opening_size_is_the_budget_hugged`), **on one page** since 2026-09-27: with the assignment
 display, Voice setup and Pulse width cards gone and two default rows off each Pitch stack, all
 thirteen cards fit where they had needed two pages (the owner's ruling of 2026-09-24 for that larger
